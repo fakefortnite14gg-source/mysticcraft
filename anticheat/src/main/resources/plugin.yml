@@ -1,0 +1,52 @@
+name: SimpleAntiCheat
+version: '1.0.0'
+main: com.simpleac.anticheat.SimpleAntiCheat
+api-version: '1.21'
+author: SimpleAC
+description: Lightweight anti-cheat plugin (Speed, Fly, Reach, Killaura, NoFall, FastBreak, AutoClicker, Scaffold) with a built-in ban system
+
+commands:
+  ac:
+    description: SimpleAntiCheat main command
+    usage: /ac <reload|status>
+    permission: simpleac.admin
+  ban:
+    description: Permanently bans a player
+    usage: /ban <player> [reason]
+    permission: simpleac.ban
+  tempban:
+    description: Temporarily bans a player
+    usage: /tempban <player> <duration> [reason]
+    permission: simpleac.tempban
+  kick:
+    description: Kicks a player from the server
+    usage: /kick <player> [reason]
+    permission: simpleac.kick
+  unban:
+    description: Lifts a ban
+    usage: /unban <player>
+    permission: simpleac.ban
+  banlist:
+    description: Shows a list of all active bans
+    usage: /banlist [page]
+    permission: simpleac.ban
+
+permissions:
+  simpleac.admin:
+    description: Access to admin commands
+    default: op
+  simpleac.bypass:
+    description: Bypasses all anti-cheat checks
+    default: false
+  simpleac.alerts:
+    description: Receives anti-cheat alerts
+    default: op
+  simpleac.ban:
+    description: Can ban/unban players
+    default: op
+  simpleac.tempban:
+    description: Can temporarily ban players
+    default: op
+  simpleac.kick:
+    description: Can kick players
+    default: op
