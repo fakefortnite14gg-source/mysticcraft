@@ -1,0 +1,95 @@
+# SimpleAntiCheat configuration
+
+settings:
+  # Display name used in log messages, chat alerts, kick/ban messages and commands.
+  # Change this to rename the plugin's public-facing name without recompiling it.
+  # Leave blank to fall back to the technical name from plugin.yml.
+  plugin-name: "SimpleAntiCheat"
+  # How many violations (violation level, VL) are needed to trigger an action
+  alert-threshold: 5
+  kick-threshold: 20
+  # How often (in seconds) each player's violation level automatically decays
+  decay-interval-seconds: 10
+  decay-amount: 1
+  # Broadcasts alerts to players with the simpleac.alerts permission
+  broadcast-alerts: true
+  # Automatically kicks players once they reach the kick-threshold
+  auto-kick: true
+
+# Kick message shown to players on auto-kick and to /kick, /ban, /tempban
+kick-message:
+  network-name: "Mystic Craft"
+  discord: "discord.gg/gekAgqkVqx"
+  title: "You have been kicked!"
+
+checks:
+  speed:
+    enabled: true
+    # Max. allowed horizontal speed (blocks/tick) without effects
+    max-horizontal-speed: 0.42
+    vl-add: 1
+  fly:
+    enabled: true
+    # How many ticks in the air without a valid reason (Elytra, Levitation, etc.) are tolerated
+    max-airtime-ticks: 40
+    vl-add: 2
+  nofall:
+    enabled: true
+    vl-add: 3
+  killaura:
+    enabled: true
+    # Maximum attack range in blocks
+    max-attack-distance: 4.2
+    # Maximum look-angle difference (degrees) to the target on hit
+    max-angle-diff: 65.0
+    vl-add: 2
+  fastbreak:
+    enabled: true
+    vl-add: 2
+  autoclicker:
+    enabled: true
+    # Maximum sustained clicks-per-second before flagging
+    max-cps: 18
+    vl-add: 1
+  scaffold:
+    enabled: true
+    # Maximum blocks placed within one second
+    max-blocks-per-second: 12
+    # If the player's pitch is above -this value (i.e. not looking down enough)
+    # while placing that fast, it's flagged as scaffold/bridge cheating
+    max-pitch-while-fast: 40.0
+    vl-add: 2
+  timer:
+    enabled: true
+    # Maximum movement updates per second (vanilla sends roughly 20-22)
+    max-moves-per-second: 30
+    vl-add: 2
+  rotation:
+    enabled: true
+    # Flags impossible look angles (pitch outside -90..90, NaN/Infinite values)
+    vl-add: 5
+  noslow:
+    enabled: true
+    # Maximum horizontal speed (blocks/tick) allowed while blocking/eating/drinking
+    max-slowed-speed: 0.2
+    vl-add: 1
+  fastconsume:
+    enabled: true
+    # Minimum time (ms) an eat/drink animation may take before it's flagged
+    min-consume-ms: 1000
+    vl-add: 3
+  knockback:
+    enabled: true
+    # Minimum velocity change expected right after taking entity-attack damage
+    min-velocity-change: 0.03
+    vl-add: 2
+  elytra:
+    enabled: true
+    # Maximum 3D distance per move event while gliding (generous, boosted gliding is fast)
+    max-speed: 10.0
+    vl-add: 2
+  inventory:
+    enabled: true
+    # Maximum sustained inventory clicks per second before flagging
+    max-clicks-per-second: 16
+    vl-add: 1
