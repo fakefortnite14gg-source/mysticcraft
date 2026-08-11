@@ -1,27 +1,39 @@
-name: Build SimpleAntiCheat
+name: Build Plugin
 
 on:
   push:
-    branches: ["main", "master"]
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Code auschecken
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - name: Java 21 einrichten
+        uses: actions/setup-java@v4
         with:
-          distribution: temurin
-          java-version: "21"
-          cache: maven
+          distribution: 'temurin'
+          java-version: '21'
 
-      - name: Build with Maven
-        working-directory: anticheat
-        run: mvn -B clean package
+      - name: Projektordner finden
+        id: findproject
+        run: |
+          echo "Repo-Inhalt:"
+          find . -maxdepth 6 -type d | grep -v '/.git'
+          echo "----"
+          BUILD_FILE=$(find . -maxdepth 6 -name "build.gradle" | head -n 1)
+          if [ -z "$BUILD_FILE" ]; then
+            echo "Keine build.gradle gefunden!"
+            exit 1
+          fi
+          PROJECT_DIR=$(dirname "$BUILD_FILE")
+          echo "Gefunden: $PROJECT_DIR"
+          echo "dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: SimpleAntiCheat.jar
-          path: anticheat/target/SimpleAntiCheat.jar
+      - name: Gradle Wrapper generieren
