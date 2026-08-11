@@ -37,3 +37,19 @@ jobs:
           echo "dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
 
       - name: Gradle Wrapper generieren
+        working-directory: ${{ steps.findproject.outputs.dir }}
+        run: gradle wrapper --gradle-version 8.10.2
+
+      - name: Ausführbar machen
+        working-directory: ${{ steps.findproject.outputs.dir }}
+        run: chmod +x ./gradlew
+
+      - name: Plugin bauen (shadowJar)
+        working-directory: ${{ steps.findproject.outputs.dir }}
+        run: ./gradlew shadowJar
+
+      - name: Gebaute jar als Artifact hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: MysticCraftkitsystem
+          path: ${{ steps.findproject.outputs.dir }}/build/libs/*.jar
