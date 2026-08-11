@@ -1,0 +1,46 @@
+SimpleAntiCheat – Build- und Installationsanleitung
+=====================================================
+
+WICHTIG: Das ist der SOURCE CODE (Maven-Projekt), keine fertige .jar-Datei.
+Ich konnte es in meiner Sandbox nicht kompilieren, weil dort kein Zugriff
+auf die PaperMC-Repositories besteht. Der Build-Schritt unten dauert bei
+dir aber nur ca. 1 Minute.
+
+Voraussetzungen:
+- Java 21 (JDK) installiert
+- Maven installiert (https://maven.apache.org/download.cgi)
+
+Schritte:
+1. Ordner "anticheat" entpacken.
+2. Terminal/Kommandozeile im Ordner "anticheat" öffnen.
+3. Befehl ausführen:
+
+       mvn clean package
+
+4. Die fertige Datei liegt danach unter:
+
+       target/SimpleAntiCheat.jar
+
+5. Diese .jar in den "plugins"-Ordner deines Paper/Spigot-Servers (1.21.x)
+   kopieren und den Server neu starten.
+
+Funktionsumfang:
+- Speed-Check (unrealistische Laufgeschwindigkeit)
+- Fly-Check (zu lange in der Luft ohne Grund)
+- NoFall-Check (Fallschaden-Manipulation)
+- Reach/Killaura-Check (zu große Angriffsreichweite / falscher Blickwinkel)
+- FastBreak-Check (Blöcke unrealistisch schnell abgebaut)
+- Automatisches Abklingen des Violation-Levels (keine dauerhafte "Bestrafung")
+- Konfigurierbare Schwellwerte in config.yml
+- Admin-Befehl: /ac reload | /ac status <Spieler>
+- Permissions: simpleac.admin, simpleac.bypass, simpleac.alerts
+
+Falls du kein Maven installieren willst: Schick mir Bescheid, dann zeige
+ich dir Alternativen (z.B. IntelliJ IDEA mit eingebautem Maven, oder ich
+erkläre dir GitHub Actions, die automatisch für dich builden).
+
+Hinweis zur Wirksamkeit:
+Dieses Plugin deckt die gängigsten, einfachen Cheats ab. Gegen moderne,
+gut versteckte Cheat-Clients bieten dedizierte Lösungen wie Grim,
+Vulcan oder NoCheatPlus (teilweise kombiniert) besseren Schutz, da diese
+deutlich mehr Checks und Packet-Analyse einsetzen.

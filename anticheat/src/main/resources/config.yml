@@ -1,0 +1,44 @@
+# SimpleAntiCheat Konfiguration
+
+settings:
+  # Ab wie vielen Verstößen (Violation Level, VL) eine Aktion ausgelöst wird
+  alert-threshold: 5
+  kick-threshold: 20
+  # Wie oft (in Sekunden) das Violation-Level pro Spieler automatisch sinkt
+  decay-interval-seconds: 10
+  decay-amount: 1
+  # Broadcastet Warnungen an Spieler mit Permission simpleac.alerts
+  broadcast-alerts: true
+  # Kickt Spieler automatisch bei Erreichen des kick-threshold
+  auto-kick: true
+
+# Kick-Nachricht, die Spieler beim Auto-Kick sehen
+kick-message:
+  network-name: "Mystic Craft"
+  discord: "discord.gg/gekAgqkVqx"
+  title: "Du wurdest gekickt!"
+
+checks:
+  speed:
+    enabled: true
+    # Max. erlaubte horizontale Geschwindigkeit (Blöcke/Tick) ohne Effekte
+    max-horizontal-speed: 0.42
+    vl-add: 1
+  fly:
+    enabled: true
+    # Wie viele Ticks in der Luft ohne gültigen Grund (Elytra, Levitation, etc.) toleriert werden
+    max-airtime-ticks: 40
+    vl-add: 2
+  nofall:
+    enabled: true
+    vl-add: 3
+  killaura:
+    enabled: true
+    # Maximale Reichweite in Blöcken
+    max-attack-distance: 4.2
+    # Maximaler Blickwinkel-Unterschied (Grad) zum Ziel beim Treffer
+    max-angle-diff: 65.0
+    vl-add: 2
+  fastbreak:
+    enabled: true
+    vl-add: 2
