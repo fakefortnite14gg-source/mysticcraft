@@ -1,0 +1,52 @@
+plugin:
+  name: "MysticCraftkitsystem"
+
+kit:
+  # Seconds a player must wait between two uses of /kit. 0 disables the cooldown.
+  cooldown-seconds: 0
+  # If true, /kitresetall only executes after /kitresetall confirm.
+  require-confirmation-for-reset-all: true
+  # If true, /kitdelete only executes after /kitdelete <name> confirm.
+  require-confirmation-for-delete: false
+  # Name of the kit that is currently the promotion/default kit. Managed by /kitsetpromischen.
+  default-kit: ""
+
+storage:
+  type: "sqlite"
+  file: "data.db"
+
+messages:
+  prefix: "<gradient:#8A2BE2:#00FFFF>[MysticCraftkitsystem]</gradient> "
+
+  no-permission: "<red>You do not have permission to use this command.</red>"
+  player-only: "<red>This command can only be used by a player.</red>"
+  usage: "<red>Usage: <white>%usage%</white></red>"
+
+  kit-not-found: "<red>The kit <white>%kit%</white> does not exist.</red>"
+  kit-created: "<green>Kit <white>%kit%</white> has been created successfully.</green>"
+  kit-deleted: "<green>Kit <white>%kit%</white> has been deleted successfully.</green>"
+  kit-saved: "<green>Your personal kit template has been saved successfully.</green>"
+  kit-set-global: "<green>Kit <white>%kit%</white> is now the global kit for all players. <white>%amount%</white> personal kits were reset.</green>"
+  kit-given: "<green>Your kit has been given to you.</green>"
+  no-personal-kit: "<yellow>You do not have a personal kit yet.</yellow>"
+  kit-reset-all: "<green>Successfully reset <white>%amount%</white> personal player kits.</green>"
+  default-kit-set: "<green>Kit <white>%kit%</white> is now the promotion/default kit.</green>"
+  cooldown: "<yellow>You must wait <white>%time%</white> before using your kit again.</yellow>"
+  kit-already-exists: "<red>A kit with the name <white>%kit%</white> already exists.</red>"
+  invalid-kit-name: "<red>That is not a valid kit name.</red>"
+
+  edit-no-kit: "<yellow>You do not have a personal kit to sort.</yellow>"
+  edit-saved: "<green>Your kit layout has been saved.</green>"
+  edit-cancelled: "<yellow>Your kit changes have been cancelled.</yellow>"
+  edit-mismatch: "<red>Your kit could not be saved because it changed unexpectedly. Please try again.</red>"
+
+  reset-confirm: "<yellow>Use <white>/kitresetall confirm</white> to confirm resetting all player kits.</yellow>"
+  delete-confirm: "<yellow>Use <white>/kitdelete %kit% confirm</white> to confirm deleting this kit.</yellow>"
+
+  cannot-move-item: "<red>You cannot move this item there.</red>"
+  armor-locked: "<red>Your armor is locked and cannot be changed.</red>"
+  offhand-locked: "<red>Your offhand is locked and cannot be changed.</red>"
+
+  kit-list-header: "<gradient:#8A2BE2:#00FFFF>MysticCraftkitsystem - Kit List</gradient>"
+  kit-list-entry: "<white>%index%. %kit%</white> <gray>(Items: %items%, Default: %default%)</gray>"
+  kit-list-empty: "<yellow>There are no kits yet.</yellow>"
